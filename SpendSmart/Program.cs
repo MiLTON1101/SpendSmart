@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using SpendSmart.Models;
+
 namespace SpendSmart
 {
     public class Program
@@ -8,6 +11,10 @@ namespace SpendSmart
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<SpendSmart_DB_Context>(options => 
+                options.UseInMemoryDatabase("SpendSmart_DB")
+            );
 
             var app = builder.Build();
 
